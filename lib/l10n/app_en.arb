@@ -1,0 +1,33 @@
+{
+ "app": "Istighfari",
+ "home": "Home",
+ "calendar": "Calendar",
+ "stats": "Statistics",
+ "settings": "Settings",
+ "today": "Today's total",
+ "log": "Log Istighfar",
+ "month": "This month",
+ "active": "Active days",
+ "recent": "Recent activity",
+ "empty": "No entries yet",
+ "amount": "Amount",
+ "invalid": "Enter 1 to 1,000,000",
+ "save": "Save",
+ "failed": "Could not save, try again",
+ "delete": "Delete",
+ "cancel": "Cancel",
+ "confirm": "Delete this entry?",
+ "goal": "Daily goal (empty to disable)",
+ "soon": "Coming in the next phase",
+ "system": "System",
+ "light": "Light",
+ "dark": "Dark",
+ "ofGoal": "of your daily goal ({goal})",
+ "@ofGoal": {
+  "placeholders": {
+   "goal": {
+    "type": "int"
+   }
+  }
+ }
+}

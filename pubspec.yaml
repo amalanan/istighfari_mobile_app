@@ -1,7 +1,7 @@
 name: istighfari
-description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
+description: "Istighfar tracking app."
+## The following line prevents the package from being accidentally published to
+## pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
@@ -30,11 +30,22 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.1.0
+  flutter_localizations:
+    sdk: flutter
 
+  material_ui: ^1.1.0
+  flutter_bloc:
+  go_router:
+  drift:
+  drift_flutter:
+  shared_preferences:
+  intl:
+  uuid:
+  flutter_svg:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
+  device_preview_plus: 2.9.9
 
 dev_dependencies:
   flutter_test:
@@ -46,7 +57,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-
+  drift_dev:
+  build_runner:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -57,8 +69,37 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  generate: true
+  assets:
+    - assets/images/
+    - assets/images/backgrounds/
+    - assets/images/android_app_icon_dark/
+    - assets/images/android_app_icon_light/
 
-  # To add assets to your application, add an assets section, like this:
+    - assets/images/istighfari_dhikr_app_logo_collection/
+
+    - assets/images/main_logo_arabic_dark/
+    - assets/images/main_logo_arabic_dark_transparent/
+    - assets/images/main_logo_arabic_light/
+    - assets/images/main_logo_arabic_light_transparent/
+
+    - assets/images/main_logo_english_light/
+    - assets/images/standalone_icon_no_text/
+  fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+    # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
