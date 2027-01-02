@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:istighfari/core/data/istighfar_store.dart';
 import 'package:istighfari/core/constants/app_sizes.dart';
 import 'package:istighfari/core/constants/app_strings.dart';
 import 'package:istighfari/core/l10n/app_locale.dart';
@@ -70,7 +71,7 @@ class HomeDashboardScreen extends StatelessWidget {
             _today(context, goal),
             const SizedBox(height: AppSizes.md),
             ElevatedButton.icon(
-              onPressed: () => context.push('/log'),
+              onPressed: () => context.push('/log-istighfar'),
               icon: const Icon(Icons.edit_outlined),
               label: Text(tr(AppStrings.logIstighfar)),
             ),
@@ -112,7 +113,7 @@ class HomeDashboardScreen extends StatelessWidget {
             Row(children: [
               Expanded(child: Text(tr(AppStrings.recentActivity), style: text.titleLarge)),
               TextButton(
-                  onPressed: () => context.go('/calendar'),
+                  onPressed: () => context.push('/calendar/day/${IstighfarStore.key(now)}'),
                   child: Text(tr(AppStrings.viewAll))),
             ]),
             if (data.recent.isEmpty)

@@ -1,4 +1,3 @@
-
 import '../l10n/app_locale.dart';
 
 /// English texts of the app. Each one is also the KEY of its Arabic pair in
@@ -107,6 +106,26 @@ abstract final class AppStrings {
   static const yesterday = 'Yesterday';
   static const viewAll = 'View all';
   static const counterSubtitle = 'A quick counter for live sessions';
+
+  static const noPhrase = 'No phrase';
+  static const orCounter = 'Or use the digital counter';
+  static const tapToCount = 'Tap inside the circle to count';
+  static const dayTotalCaption = 'Total Istighfar on this day';
+  static const addForDay = 'Add Istighfar for this day';
+
+  static const total = 'Total';
+  static const highest = 'Highest';
+  static const darkMode = 'Dark mode';
+  static const goalsSection = 'Goals (optional)';
+  static const aboutBody = 'A calm personal app to record your daily Istighfar, whether you count on your fingers, a Misbaha or the digital counter.';
+  static const privacyBody = 'Works fully offline. It collects no personal data and has no ads or tracking.';
+
+  static const archived = 'Archived';
+  static const copied = 'Backup copied. Paste it somewhere safe.';
+  static const importHint = 'Paste your backup here';
+  static const importFailed = 'This backup is not valid';
+  static const reminderBody = 'A gentle moment for Istighfar';
+  static const enableReminders = 'Enable gentle reminders';
 
   // Texts with values
   static String ofDailyGoal(int goal) => switch (AppLocale.languageCode) {
