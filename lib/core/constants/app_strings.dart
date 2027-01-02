@@ -1,3 +1,4 @@
+
 import '../l10n/app_locale.dart';
 
 /// English texts of the app. Each one is also the KEY of its Arabic pair in
@@ -102,11 +103,16 @@ abstract final class AppStrings {
   // Errors
   static const errorTitle = 'Something went wrong';
 
+  // Home extras
+  static const yesterday = 'Yesterday';
+  static const viewAll = 'View all';
+  static const counterSubtitle = 'A quick counter for live sessions';
+
   // Texts with values
   static String ofDailyGoal(int goal) => switch (AppLocale.languageCode) {
-    'ar' => 'من هدفك اليومي ($goal)',
-    'tr' => 'günlük hedefin: $goal',
-    _ => 'of your daily goal ($goal)',
+    'ar' => 'من هدفك اليومي الاختياري ($goal)',
+    'tr' => 'isteğe bağlı günlük hedefin: $goal',
+    _ => 'of your optional daily goal ($goal)',
   };
 
   static String istighfarCount(int n) => switch (AppLocale.languageCode) {

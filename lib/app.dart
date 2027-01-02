@@ -4,10 +4,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/l10n/app_locale.dart';
+import 'core/routing/app_router.dart';
+import 'core/storage/local_storage.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
-import 'features/OnBoarding/onboarding_screen.dart';
-import 'features/Splash/splash_screen.dart';
 
 class IstighfariApp extends StatefulWidget {
   const IstighfariApp({super.key, required this.prefs});
@@ -22,81 +22,47 @@ class _IstighfariAppState extends State<IstighfariApp> {
   static const _onboardingKey = 'onboarding_completed';
   static const _goalKey = 'daily_goal';
 
-  Future<void> _setLanguage(String code) async {
-    if (!['ar', 'en', 'tr'].contains(code)) return;
+  /// Created once, so changing language or theme keeps the current screen.
+  late final _router = AppRouter.createRouter(
+    hasCompletedOnboarding: () async => widget.prefs.getBool(_onboardingKey) ?? false,
+    onLanguage: AppLocale.instance.setLanguage,
+    onFinish: _finishOnboarding,
+  );
 
-    await AppLocale.instance.setLanguage(code);
+  @override
+  void initState() {
+    super.initState();
+    // Older builds saved the goal as an int; the Home screen reads a String.
+    final old = widget.prefs.get(_goalKey);
+    if (old is int) LocalStorage.instance.setString(_goalKey, '$old');
   }
 
-  Future<void> _finishOnboarding(BuildContext routeContext, int? goal) async {
-    if (goal == null) {
-      await widget.prefs.remove(_goalKey);
-    } else {
-      await widget.prefs.setInt(_goalKey, goal);
-    }
-
+  Future<void> _finishOnboarding(int? goal) async {
+    await LocalStorage.instance.setString(_goalKey, goal?.toString() ?? '');
     await widget.prefs.setBool(_onboardingKey, true);
+  }
 
-    if (!routeContext.mounted) return;
-
-    Navigator.of(routeContext).pushReplacementNamed('/home');
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<Locale>(
-      valueListenable: AppLocale.instance,
-      builder: (context, appLocale, _) {
-        return ValueListenableBuilder<ThemeMode>(
-          valueListenable: ThemeController.instance,
-          builder: (context, themeMode, _) {
-            return MaterialApp(
-              debugShowCheckedModeBanner: false,
-              useInheritedMediaQuery: true,
-              builder: DevicePreview.appBuilder,
-
-              // One source of truth for the app language.
-              locale: appLocale,
-
-              theme: AppTheme.light,
-              darkTheme: AppTheme.dark,
-              themeMode: themeMode,
-
-              // Arabic, English and Turkish.
-              supportedLocales: AppLocale.supported,
-
-              localizationsDelegates: const [
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-
-              routes: {
-                '/': (context) => SplashScreen(
-                  onDone: () {
-                    Navigator.of(context).pushReplacementNamed(
-                      widget.prefs.getBool(_onboardingKey) ?? false
-                          ? '/home'
-                          : '/onboarding',
-                    );
-                  },
-                ),
-
-                '/onboarding': (context) => OnboardingScreen(
-                  onLanguage: (code) {
-                    _setLanguage(code);
-                  },
-                  onFinish: (goal) => _finishOnboarding(context, goal),
-                ),
-
-                '/home': (context) => const Scaffold(
-                  body: Center(child: Text('Istighfari Home')),
-                ),
-              },
-            );
-          },
-        );
-      },
+    return ListenableBuilder(
+      listenable: Listenable.merge([AppLocale.instance, ThemeController.instance]),
+      builder: (context, _) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        routerConfig: _router,
+        builder: DevicePreview.appBuilder,
+        locale: AppLocale.instance.value,
+        supportedLocales: AppLocale.supported,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeController.instance.value,
+      ),
     );
   }
 }

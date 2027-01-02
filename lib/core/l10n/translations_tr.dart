@@ -82,4 +82,7 @@ const Map<String, String> turkishTexts = {
   AppStrings.saveSession: 'Oturumu kaydet',
   AppStrings.resetTitle: 'Sayaç sıfırlansın mı?',
   AppStrings.errorTitle: 'Bir şeyler ters gitti',
+  AppStrings.yesterday: 'Dün',
+  AppStrings.viewAll: 'Tümünü gör',
+  AppStrings.counterSubtitle: 'Anlık oturumlar için hızlı sayaç',
 };

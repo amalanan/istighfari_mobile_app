@@ -81,4 +81,7 @@ const Map<String, String> arabicTexts = {
   AppStrings.saveSession: 'حفظ الجلسة',
   AppStrings.resetTitle: 'إعادة تعيين العداد؟',
   AppStrings.errorTitle: 'حدث خطأ ما',
+  AppStrings.yesterday: 'أمس',
+  AppStrings.viewAll: 'عرض الكل',
+  AppStrings.counterSubtitle: 'عداد سريع للجلسات الفورية',
 };
