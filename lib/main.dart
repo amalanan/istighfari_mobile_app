@@ -18,11 +18,12 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
 
   runApp(
-    DevicePreview(
-      enabled: kDebugMode,
-      builder: (context) => IstighfariApp(
+    // DevicePreview(
+    //   enabled: kDebugMode,
+    //   builder: (context) =>
+       IstighfariApp(
         prefs: prefs,
-      ),
+    //   ),
     ),
   );
 }

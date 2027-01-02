@@ -72,6 +72,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/images/onboarding/
     - assets/images/backgrounds/
     - assets/images/android_app_icon_dark/
     - assets/images/android_app_icon_light/

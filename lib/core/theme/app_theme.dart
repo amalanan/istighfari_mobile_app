@@ -74,7 +74,7 @@ abstract final class AppTheme {
 
       onSurface: isDark
           ? AppColors.darkText
-          : AppColors.darkText,
+          : AppColors.lightText,
 
       surfaceContainerLowest: isDark
           ? AppColors.darkSurfaceContainerLowest
